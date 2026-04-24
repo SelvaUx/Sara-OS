@@ -1,0 +1,42 @@
+[Unit]
+Description=Sara OS — AI Voice Assistant
+Documentation=https://github.com/yourname/sara_os
+After=network.target sound.target graphical.target
+Wants=network.target sound.target
+
+[Service]
+Type=simple
+User=saraos
+Group=saraos
+WorkingDirectory=/opt/sara_os
+ExecStart=/opt/sara_os/venv/bin/python /opt/sara_os/main.py
+ExecStop=/bin/kill -s SIGTERM $MAINPID
+
+# Restart policy
+Restart=on-failure
+RestartSec=5s
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+# Environment
+Environment="PYTHONUNBUFFERED=1"
+Environment="SARA_ENV=production"
+EnvironmentFile=-/opt/sara_os/config/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sara_os
+
+# Resource limits
+Nice=-5
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/var/lib/sara /var/log
+
+[Install]
+WantedBy=multi-user.target graphical.target

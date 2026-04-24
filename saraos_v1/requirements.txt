@@ -1,0 +1,38 @@
+# ══════════════════════════════════════════════════════
+#                Sara OS — requirements.txt
+# ══════════════════════════════════════════════════════
+
+# ── Core Python Utils ──────────────────────────────────
+pyyaml>=6.0
+aiohttp>=3.9
+asyncio-throttle>=1.0
+
+# ── Wake Word Detection ────────────────────────────────
+pvporcupine>=3.0          # Picovoice (free tier available)
+pyaudio>=0.2.13           # Microphone input
+
+# ── Speech-to-Text ─────────────────────────────────────
+openai-whisper>=20231117  # Primary STT (local)
+# vosk>=0.3.45            # Uncomment for Vosk alternative
+
+# ── NLP / LLM ──────────────────────────────────────────
+# Ollama runs separately as a server — install from ollama.ai
+# Optional: OpenAI fallback
+# openai>=1.0
+
+# ── Text-to-Speech ─────────────────────────────────────
+pyttsx3>=2.90             # Lightweight fallback TTS
+TTS>=0.22                 # Coqui TTS (high quality)
+# gtts>=2.5               # Google TTS (internet required)
+
+# ── Audio Processing ───────────────────────────────────
+numpy>=1.24
+scipy>=1.11
+
+# ── System / UI ────────────────────────────────────────
+dbus-python>=1.3          # DBus integration
+# kivy>=2.3               # Optional GUI
+
+# ── Utilities ──────────────────────────────────────────
+python-dotenv>=1.0
+loguru>=0.7               # Enhanced logging (optional)

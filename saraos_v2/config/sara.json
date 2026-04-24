@@ -1,0 +1,8 @@
+{
+    "primary_llm": "llama3",
+    "tts_voice": "en_US-amy-medium",
+    "fullscreen": true,
+    "accent_color": "#00d4ff",
+    "sample_rate": 16000,
+    "plugins_dir": "/opt/sara/plugins"
+}

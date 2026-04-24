@@ -1,0 +1,79 @@
+# SaraOS GRUB2 Theme
+# Futuristic dark theme with neon blue accents
+
+title-text: "SaraOS"
+title-font: "DejaVu Sans Bold 24"
+title-color: "#00d4ff"
+
+# Desktop background
+desktop-image: "background.png"
+desktop-color: "#000510"
+
+# Boot menu
++ boot_menu {
+    left = 35%
+    width = 30%
+    top = 40%
+    height = 40%
+    item_font = "DejaVu Sans Regular 16"
+    item_color = "#a0a0a0"
+    selected_item_color = "#00d4ff"
+    selected_item_font = "DejaVu Sans Bold 16"
+    item_height = 36
+    item_padding = 10
+    item_spacing = 5
+    icon_width = 24
+    icon_height = 24
+    
+    menu_pixmap_style = "menu_*.png"
+    item_pixmap_style = "item_*.png"
+    selected_item_pixmap_style = "selected_item_*.png"
+}
+
+# Progress bar
++ progress_bar {
+    id = "__timeout__"
+    left = 35%
+    width = 30%
+    top = 85%
+    height = 20
+    
+    bg_color = "#00152a"
+    fg_color = "#00d4ff"
+    border_color = "#004060"
+    
+    show_text = 1
+    text_color = "#00d4ff"
+    text_font = "DejaVu Sans Regular 14"
+    text = "Booting in %d seconds"
+}
+
+# Logo
++ image {
+    file = "saraos_logo.png"
+    left = 50% - 64
+    top = 15%
+    width = 128
+    height = 128
+}
+
+# SaraOS title text
++ label {
+    text = "SaraOS"
+    font = "DejaVu Sans Bold 48"
+    color = "#00d4ff"
+    left = 0
+    top = 30%
+    width = 100%
+    align = "center"
+}
+
++ label {
+    text = "AI-Powered Operating System"
+    font = "DejaVu Sans Regular 18"
+    color = "#0080a0"
+    left = 0
+    top = 36%
+    width = 100%
+    align = "center"
+}

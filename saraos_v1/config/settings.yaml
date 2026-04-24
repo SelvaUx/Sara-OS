@@ -1,0 +1,67 @@
+# ╔══════════════════════════════════════╗
+# ║       Sara OS — settings.yaml        ║
+# ╚══════════════════════════════════════╝
+
+user:
+  name: "Sir"           # Replace with your name
+
+wake_word:
+  engine: "porcupine"          # options: porcupine | custom
+  keyword: "Hey Sara"
+  sensitivity: 0.6             # 0.0 – 1.0 (higher = more sensitive)
+  porcupine_access_key: ""     # picovoice.ai free access key
+
+stt:
+  engine: "whisper"            # options: whisper | vosk
+  whisper_model: "base"        # tiny | base | small | medium | large
+  language: "en"
+  vosk_model_path: "/opt/sara/models/vosk-model-small-en-us"
+
+nlp:
+  engine: "local_llm"          # options: local_llm | openai | rule_based
+  ollama_model: "mistral"      # llama3 | mistral | phi3
+  ollama_url: "http://localhost:11434"
+  openai_api_key: ""           # fallback if local_llm unavailable
+  confidence_threshold: 0.65
+
+tts:
+  engine: "coqui"              # options: coqui | pyttsx3 | gtts
+  coqui_model: "tts_models/en/ljspeech/tacotron2-DDC"
+  voice_speed: 1.0
+  volume: 0.9
+
+executor:
+  allowed_commands:            # whitelist of shell commands Sara can run
+    - xdg-open
+    - firefox
+    - nautilus
+    - code
+    - vlc
+    - systemctl
+    - amixer
+    - brightnessctl
+    - xrandr
+    - notify-send
+  dangerous_patterns:          # blocked patterns (regex)
+    - "rm -rf /"
+    - "mkfs"
+    - "dd if="
+
+memory:
+  backend: "sqlite"            # options: sqlite | json
+  db_path: "/var/lib/sara/memory.db"
+  session_history_limit: 20
+  persist_preferences: true
+
+plugins:
+  directory: "plugins_sample"
+  auto_load: true
+
+logging:
+  level: "INFO"
+  log_file: "/var/log/sara_os.log"
+
+performance:
+  async_pipeline: true
+  stt_timeout_sec: 10
+  max_response_tokens: 512

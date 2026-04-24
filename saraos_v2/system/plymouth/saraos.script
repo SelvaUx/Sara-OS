@@ -1,0 +1,154 @@
+// SaraOS Plymouth Theme Script
+// Animated boot screen with AI core visualization
+
+var logo;
+var spinner;
+var background;
+var core;
+var particles = [];
+var ring;
+
+var window_width;
+var window_height;
+
+var center_x;
+var center_y;
+var rotation = 0;
+var pulse = 0;
+var time = 0;
+
+fun refresh_callback () {
+    time += 0.016;
+    rotation += 2;
+    pulse = Math.sin(time * 3) * 10;
+    
+    // Update core pulse
+    if (core) {
+        core.SetPosition(
+            center_x - core.GetWidth() / 2,
+            center_y - core.GetHeight() / 2
+        );
+    }
+    
+    // Update particles
+    for (var i = 0; i < particles.length; i++) {
+        var angle = rotation + (i * 360 / particles.length);
+        var rad = angle * Math.PI / 180;
+        var radius = 60 + pulse;
+        var px = center_x + Math.cos(rad) * radius;
+        var py = center_y + Math.sin(rad) * radius;
+        
+        particles[i].SetPosition(
+            px - particles[i].GetWidth() / 2,
+            py - particles[i].GetHeight() / 2
+        );
+    }
+    
+    // Update ring
+    if (ring) {
+        ring.SetPosition(
+            center_x - ring.GetWidth() / 2,
+            center_y - ring.GetHeight() / 2
+        );
+    }
+}
+
+fun init_callback () {
+    window_width = Window.GetWidth();
+    window_height = Window.GetHeight();
+    center_x = window_width / 2;
+    center_y = window_height / 2;
+    
+    // Create gradient background
+    background = Image("background.png");
+    if (!background) {
+        background = Image.Text("", 0, 0, 0);
+    }
+    
+    // Draw background
+    var bg_sprite = Sprite(background);
+    bg_sprite.SetPosition(0, 0);
+    bg_sprite.SetZ(0);
+    
+    // Create central core
+    core = Image("core.png");
+    if (!core) {
+        // Fallback: create colored circle
+        core = Image.Text("SARA", 1, 1, 1);
+    }
+    
+    var core_sprite = Sprite(core);
+    core_sprite.SetPosition(
+        center_x - core.GetWidth() / 2,
+        center_y - core.GetHeight() / 2
+    );
+    core_sprite.SetZ(10);
+    
+    // Create orbiting particles
+    for (var i = 0; i < 6; i++) {
+        var particle = Image("particle.png");
+        if (!particle) {
+            particle = Image.Text(".", 1, 1, 1);
+        }
+        
+        var p_sprite = Sprite(particle);
+        p_sprite.SetZ(5);
+        particles.push(p_sprite);
+    }
+    
+    // Create outer ring
+    ring = Image("ring.png");
+    if (!ring) {
+        ring = Image.Text("", 0, 0, 0);
+    }
+    
+    var ring_sprite = Sprite(ring);
+    ring_sprite.SetPosition(
+        center_x - ring.GetWidth() / 2,
+        center_y - ring.GetHeight() / 2
+    );
+    ring_sprite.SetZ(3);
+    
+    // Logo text
+    var logo_text = Image.Text("SaraOS", 1, 1, 1);
+    var logo_sprite = Sprite(logo_text);
+    logo_sprite.SetPosition(
+        center_x - logo_text.GetWidth() / 2,
+        center_y + 100
+    );
+    logo_sprite.SetZ(20);
+    
+    // Status text
+    var status = Image.Text("Booting...", 0.8, 0.8, 0.8);
+    var status_sprite = Sprite(status);
+    status_sprite.SetPosition(
+        center_x - status.GetWidth() / 2,
+        center_y + 140
+    );
+    status_sprite.SetZ(20);
+    
+    // Start refresh timer
+    refresh_callback.interval = 0.016;
+}
+
+// Boot progress callback
+fun update_callback (progress, time) {
+    // progress is 0.0 to 1.0
+    // Could update status text based on progress
+}
+
+// Status message callback
+fun message_callback (message) {
+    // Update boot status message
+}
+
+// Quit callback
+fun quit_callback () {
+    // Cleanup
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetBootProgressFunction(update_callback);
+Plymouth.SetMessageFunction(message_callback);
+Plymouth.SetQuitFunction(quit_callback);
+Plymouth.SetDisplayNormalFunction(init_callback);

@@ -1,0 +1,14 @@
+ #!/bin/sh
+# SaraOS Plymouth Theme
+
+[Theme]
+Name=SaraOS
+Description=AI-Powered Operating System Boot Theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/saraos
+ScriptFile=/usr/share/plymouth/themes/saraos/saraos.script
+
+[script-string]
+title=SaraOS
